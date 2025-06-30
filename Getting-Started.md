@@ -31,7 +31,7 @@ dependencies {
 
 ```kts
 dependencies {
-  // platform: ex. "spigot", "fabric"
+  // platform: ex. "spigot", "minestom"
   // commit id: latest commit id in Jitpack
   implementation("com.github.honkling.commando:{platform}:{commit id}")
 }
@@ -40,30 +40,30 @@ dependencies {
 
 ## Usage
 
-Setting up commando is easy. Just create the command manager for your platform and point it to your commands package.<br>
-Using Spigot, for example:
+Setting up Commando is easy. Just instantiate the appropriate Commando manager for your platform, and point it at the package containing your commands.
 
 <details>
-<summary>Java</summary>
+<summary>Spigot</summary>
 
-```java
-@Override
-public void onEnable() {
-    // Replace with manager for your platform
-    SpigotCommandManager commandManager = new SpigotCommandManager(this);
-    commandManager.registerCommands("me.honkling.example.commands");
-}
+```kt
+val commando = SpigotCommando(this)
+commando.register("me.honkling.example", "command")
 ```
 </details>
 
 <details>
-<summary>Kotlin</summary>
+<summary>Minestom</summary>
+
+MinestomCommando requires a class that is contained in your jar.
+This is so that Commando is able to grab your JAR file and scan its classes for commands.<br />
+It additionally requires a function that will tell Commando if a player has permission
+to run a specific command.
 
 ```kt
-override fun onEnable() {
-    // Replace with manager for your platform
-    val commandManager = SpigotCommandManager(this)
-    commandManager.registerCommands("me.honkling.example.commands")
+val commando = MinestomCommando(Main::class) { sender, command, permission ->
+  // return if `sender` has permission `permission`
 }
+
+commando.register("me.honkling.example", "command")
 ```
 </details>
