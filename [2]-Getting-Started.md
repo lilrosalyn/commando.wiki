@@ -8,7 +8,7 @@ Commando is currently available from [Jitpack](https://jitpack.io/#honkling/comm
 ```xml
 <dependency>
   <groupId>com.github.honkling.commando</groupId>
-  <artifactId>{platform}</artifactId> <!-- ex. "spigot", "fabric" -->
+  <artifactId>{platform}</artifactId> <!-- ex. "spigot", "minestom" -->
   <version>{commit id}</version> <!-- latest commit ID in Jitpack -->
 ```
 </dependency>
@@ -19,7 +19,7 @@ Commando is currently available from [Jitpack](https://jitpack.io/#honkling/comm
 
 ```groovy
 dependencies {
-  // platform: ex. "spigot", "fabric"
+  // platform: ex. "spigot", "minestom"
   // commit id: latest commit id in Jitpack
   implementation "com.github.honkling.commando:{platform}:{commit id}"
 }
